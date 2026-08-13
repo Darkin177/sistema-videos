@@ -2,84 +2,76 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Admin - Controle Autônomo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - Automação em Sequência</title>
   <script src="/socket.io/socket.io.js"></script>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: #121212;
-      color: white;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
       padding: 20px;
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      color: #00e676;
+    }
+
+    p {
+      color: #aaa;
+      margin-bottom: 25px;
+    }
+
+    .card {
+      background: #1e1e1e;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+      width: 100%;
+      max-width: 500px;
       text-align: center;
     }
+
     .btn {
-      padding: 15px 25px;
-      margin: 10px;
-      font-size: 18px;
+      width: 100%;
+      padding: 15px;
+      margin: 8px 0;
+      font-size: 16px;
+      font-weight: bold;
       border: none;
       border-radius: 8px;
       cursor: pointer;
-      font-weight: bold;
+      transition: background 0.2s, transform 0.1s;
     }
-    .btn-auto { background: #00c853; color: white; }
-    .btn-stop { background: #d50000; color: white; }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-auto {
+      background-color: #00e676;
+      color: #000;
+    }
+
+    .btn-stop {
+      background-color: #ff1744;
+      color: #fff;
+    }
+
+    .btn-manual {
+      background-color: #2979ff;
+      color: #fff;
+      font-size: 14px;
+      padding: 10px;
+    }
+
     .status-box {
       margin-top: 20px;
-      padding: 15px;
-      background: #1e1e1e;
-      border-radius: 8px;
-    }
-  </style>
-</head>
-<body>
-
-  <h1>🚀 Painel de Controle Automático</h1>
-  <p>Clique no botão para disparar a automação para todos os PCs!</p>
-
-  <button class="btn btn-auto" onclick="iniciarAutomacao()">▶ INICIAR TUDO SOZINHO</button>
-  <button class="btn btn-stop" onclick="pararTudo()">⏹ PARAR TUDO</button>
-
-  <div class="status-box">
-    <h3>Status do Sistema:</h3>
-    <div id="log">Aguardando comando...</div>
-  </div>
-
-  <script>
-    const socket = io();
-    socket.emit('register-admin');
-
-    function log(mensagem) {
-      document.getElementById('log').innerText = mensagem;
-    }
-
-    // 🤖 FUNÇÃO DE AUTOMAÇÃO
-    function iniciarAutomacao() {
-      log("🤖 Automação Iniciada! Mandando Play para todos...");
-
-      // OPÇÃO A: Dar play em todos os PCs ao mesmo tempo
-      const listaPCs = ['pc1', 'pc2', 'pc3']; // Adicione os PCs que tiver
-      
-      listaPCs.forEach(pcId => {
-        socket.emit('admin-command', { pcId: pcId, command: 'START' });
-      });
-
-      /* // OPÇÃO B: Se preferir em sequência com tempo de espera (ex: PC1, espera 2s, PC2...):
-      
-      socket.emit('admin-command', { pcId: 'pc1', command: 'START' });
-      
-      setTimeout(() => {
-        socket.emit('admin-command', { pcId: 'pc2', command: 'START' });
-      }, 2000); // 2000 milissegundos = 2 segundos
-      */
-    }
-
-    function pararTudo() {
-      log("⏹ Todos os vídeos pausados.");
-      const listaPCs = ['pc1', 'pc2', 'pc3'];
-      listaPCs.forEach(pcId => {
-        socket.emit('admin-command', { pcId: pcId, command: 'STOP' });
-      });
-    }
-  </script>
-</body>
-</html>
+      padding
