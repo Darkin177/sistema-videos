@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Controle Autônomo</title>
+  <script src="/socket.io/socket.io.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+    .btn {
+      padding: 15px 25px;
+      margin: 10px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .btn-auto { background: #00c853; color: white; }
+    .btn-stop { background: #d50000; color: white; }
+    .status-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #1e1e1e;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚀 Painel de Controle Automático</h1>
+  <p>Clique no botão para disparar a automação para todos os PCs!</p>
+
+  <button class="btn btn-auto" onclick="iniciarAutomacao()">▶ INICIAR TUDO SOZINHO</button>
+  <button class="btn btn-stop" onclick="pararTudo()">⏹ PARAR TUDO</button>
+
+  <div class="status-box">
+    <h3>Status do Sistema:</h3>
+    <div id="log">Aguardando comando...</div>
+  </div>
+
+  <script>
+    const socket = io();
+    socket.emit('register-admin');
+
+    function log(mensagem) {
+      document.getElementById('log').innerText = mensagem;
+    }
+
+    // 🤖 FUNÇÃO DE AUTOMAÇÃO
+    function iniciarAutomacao() {
+      log("🤖 Automação Iniciada! Mandando Play para todos...");
+
+      // OPÇÃO A: Dar play em todos os PCs ao mesmo tempo
+      const listaPCs = ['pc1', 'pc2', 'pc3']; // Adicione os PCs que tiver
+      
+      listaPCs.forEach(pcId => {
+        socket.emit('admin-command', { pcId: pcId, command: 'START' });
+      });
+
+      /* // OPÇÃO B: Se preferir em sequência com tempo de espera (ex: PC1, espera 2s, PC2...):
+      
+      socket.emit('admin-command', { pcId: 'pc1', command: 'START' });
+      
+      setTimeout(() => {
+        socket.emit('admin-command', { pcId: 'pc2', command: 'START' });
+      }, 2000); // 2000 milissegundos = 2 segundos
+      */
+    }
+
+    function pararTudo() {
+      log("⏹ Todos os vídeos pausados.");
+      const listaPCs = ['pc1', 'pc2', 'pc3'];
+      listaPCs.forEach(pcId => {
+        socket.emit('admin-command', { pcId: pcId, command: 'STOP' });
+      });
+    }
+  </script>
+</body>
+</html>
